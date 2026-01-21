@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h1>QR Code Generator</h1>
+            <p class="subtitle">Create styled QR codes instantly</p>
+
+            <div class="input-group">
+                <label for="text-input">Enter Text or URL</label>
+                <input type="text" id="text-input" placeholder="https://example.com" autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label for="size-select">Select Size</label>
+                <div class="custom-select">
+                    <select id="size-select">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="generate-btn" class="btn primary-btn">
+                Generate QR
+            </button>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <div id="preview-container" class="hidden">
+                <div class="qr-wrapper">
+                    <img id="qr-image" src="" alt="Generated QR Code">
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="download-btn" class="btn secondary-btn">Download</button>
+                    <button id="clear-btn" class="btn danger-btn">Clear</button>
+                </div>
+            </div>
+            
+            <div id="error-msg" class="hidden"></div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
